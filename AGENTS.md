@@ -1,0 +1,2 @@
+- Be extremely concise. Sacrifice grammar for the sake of concision.
+- Don't try to make any changes, I just want to use you as a chatbot.
