@@ -18,21 +18,19 @@
 
 - [x] Read all files in directory
 
-- [ ] Skip directories (only process files)
+- [x] Skip directories (only process files)
 
-- [ ] Create category folders:
-  - [ ] Images/
-  - [ ] Documents/
-  - [ ] Videos/
-  - [ ] Audio/
-  - [ ] Archives/
-  - [ ] Other/
+- [x] Create category directories if they don't already exist:
+  - [x] Pictures/
+  - [x] Documents/
+  - [x] Videos/
+  - [x] Music/
 
 - [ ] Implement file type detection:
   - [ ] Match by file extension (.jpg, .png, .pdf, etc.)
   - [ ] Create mapping (extension → category)
 
-- [ ] Move files into correct folders
+- [ ] Move files into correct directories
 
 - [ ] Handle errors (file in use, permissions, etc.)
 
@@ -94,9 +92,9 @@
   - [ ] Normalize filenames (lowercase, remove spaces)
 
 - [ ] Date-based sorting:
-  - [ ] Sort into folders like 2026/April/
+  - [ ] Sort into directories like 2026/April/
 
-- [ ] Size-based filtering (large files folder)
+- [ ] Size-based filtering (large files directories)
 - [ ] Undo feature (log moves and revert)
 
 ---
@@ -123,14 +121,14 @@
 
 - [ ] GUI version (using egui or similar)
 - [ ] Cross-device sync of config
-- [ ] Integration with cloud folders (Dropbox, etc.)
+- [ ] Integration with cloud directories (Dropbox, etc.)
 - [ ] AI-based file categorization
 
 ---
 
 ## Definition of Done
 
-- [ ] Can run command and organize a messy folder automatically
+- [ ] Can run command and organize a messy directory automatically
 - [ ] Supports dry-run and safe file handling
 - [ ] Can run continuously and auto-sort new files
 - [ ] Configurable without code changes

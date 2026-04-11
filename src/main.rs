@@ -1,7 +1,6 @@
 use clap::Parser;
 use std::fs;
 use std::io;
-use std::iter::Skip;
 use std::path::Path;
 
 #[derive(Parser)]
@@ -15,7 +14,7 @@ struct Cli {
 }
 
 fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
-    let files = Vec::new();
+    let mut files = Vec::new();
 
     for entry in fs::read_dir(directory)? {
         let entry = entry?;
@@ -25,16 +24,31 @@ fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
             continue;
         }
 
-        println!("{}", path.display());
+        files.push(path.display().to_string());
+
+        if let Some(file_name) = path.file_name() {
+            println!("{}", file_name.to_string_lossy());
+        }
     }
 
     Ok(files)
+}
+
+fn create_category_directories(directory: &Path) -> io::Result<()> {
+    let categories = ["Pictures", "Documents", "Videos", "Music"];
+
+    for category in categories {
+        fs::create_dir_all(directory.join(category))?;
+    }
+
+    Ok(())
 }
 
 fn main() -> std::io::Result<()> {
     let cli = Cli::parse();
     let directory = Path::new(&cli.target_directory);
     read_all_files(directory)?;
+    create_category_directories(directory)?;
 
     Ok(())
 }
