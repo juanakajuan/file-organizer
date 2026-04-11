@@ -14,9 +14,9 @@
 
 ## Phase 1 — Basic File Sorting (Core Feature)
 
-- [ ] Define target directory (e.g., Downloads)
+- [x] Define target directory (e.g., Downloads)
 
-- [ ] Read all files in directory
+- [x] Read all files in directory
 
 - [ ] Skip directories (only process files)
 
