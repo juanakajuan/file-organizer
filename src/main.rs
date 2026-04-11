@@ -2,6 +2,7 @@ use clap::Parser;
 use std::fs;
 use std::io;
 use std::path::Path;
+use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(
@@ -9,8 +10,14 @@ use std::path::Path;
     about = "Organizes files in a target directory"
 )]
 struct Cli {
-    #[arg(default_value = "/home/juanix/Downloads")]
-    target_directory: String,
+    #[arg(default_value_os_t = default_downloads_directory())]
+    target_directory: PathBuf,
+}
+
+fn default_downloads_directory() -> PathBuf {
+    dirs::download_dir()
+        .or_else(dirs::home_dir)
+        .unwrap_or_else(|| PathBuf::from("."))
 }
 
 fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
@@ -47,6 +54,7 @@ fn create_category_directories(directory: &Path) -> io::Result<()> {
 fn main() -> std::io::Result<()> {
     let cli = Cli::parse();
     let directory = Path::new(&cli.target_directory);
+
     read_all_files(directory)?;
     create_category_directories(directory)?;
 
