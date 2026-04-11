@@ -1,6 +1,7 @@
 use clap::Parser;
 use std::fs;
 use std::io;
+use std::iter::Skip;
 use std::path::Path;
 
 #[derive(Parser)]
@@ -20,9 +21,11 @@ fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
         let entry = entry?;
         let path = entry.path();
 
-        if path.is_file() {
-            println!("{}", path.display());
+        if path.is_dir() {
+            continue;
         }
+
+        println!("{}", path.display());
     }
 
     Ok(files)
