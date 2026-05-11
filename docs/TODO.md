@@ -26,9 +26,9 @@
   - [x] Videos/
   - [x] Music/
 
-- [ ] Implement file type detection:
-  - [ ] Match by file extension (.jpg, .png, .pdf, etc.)
-  - [ ] Create mapping (extension → category)
+- [x] Implement file type detection:
+  - [x] Match by file extension (.jpg, .png, .pdf, etc.)
+  - [x] Create mapping (extension → category)
 
 - [ ] Move files into correct directories
 

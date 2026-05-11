@@ -20,7 +20,7 @@ fn default_downloads_directory() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
+fn read_all_files(directory: &Path) -> io::Result<Vec<PathBuf>> {
     let mut files = Vec::new();
 
     for entry in fs::read_dir(directory)? {
@@ -31,11 +31,13 @@ fn read_all_files(directory: &Path) -> io::Result<Vec<String>> {
             continue;
         }
 
-        files.push(path.display().to_string());
+        let category = category_for_file(&path);
 
         if let Some(file_name) = path.file_name() {
-            println!("{}", file_name.to_string_lossy());
+            println!("{} -> {}", file_name.to_string_lossy(), category);
         }
+
+        files.push(path);
     }
 
     Ok(files)
@@ -49,6 +51,21 @@ fn create_category_directories(directory: &Path) -> io::Result<()> {
     }
 
     Ok(())
+}
+
+fn category_for_file(path: &Path) -> &'static str {
+    let file_extension = path
+        .extension()
+        .and_then(|extension| extension.to_str())
+        .map(|extension| extension.to_lowercase());
+
+    match file_extension.as_deref() {
+        Some("jpg") | Some("jpeg") | Some("png") => "Pictures",
+        Some("pdf") | Some("docx") | Some("txt") => "Documents",
+        Some("mp4") | Some("mov") => "Videos",
+        Some("mp3") | Some("wav") => "Music",
+        _ => "Other",
+    }
 }
 
 fn main() -> std::io::Result<()> {
